@@ -36,3 +36,14 @@ build_one/
 # 系统
 .DS_Store
 Thumbs.db
+
+# 运行时生成的工作台 / 因子说明书 / 分类表
+# 这些文件由程序自动生成，内容含工作台结构与本机信息，不属于源码，绝不入库。
+/data/workbenches/
+/data/factor_playbook/
+/data/factor_taxonomy/
+/data/factor_catalog/
+/data/factor_silence/
+/data/factor_trials/
+/data/search_*/
+/data/walkforward/

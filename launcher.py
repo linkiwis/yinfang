@@ -300,7 +300,7 @@ class Launcher:
 
         daily = section("常用操作")
         self.b7 = tile(daily, 0, 0, "导入行情 CSV", self.import_csv, primary=True)
-        self.b6 = tile(daily, 0, 1, "重算（用本地数据）", lambda: self.run_cmd(
+        self.b6 = tile(daily, 0, 1, "离线重算", lambda: self.run_cmd(
             ["refresh"], "refresh", btn=self.b6, busy_text="计算中…请稍候"))
 
         ai = section("智能助手")
@@ -313,7 +313,7 @@ class Launcher:
         self.sector_button = tile(tools, 1, 0, "板块轮动", lambda: self.run_cmd(
             ["sector-rotation"], "sector_rotation", btn=self.sector_button, busy_text="生成中…"))
         self.b_update = tile(tools, 1, 1, "检查更新", self.open_update)
-        tile(tools, 2, 0, "因子池 / 组合工作台", self.open_factor_pool).grid_configure(columnspan=2)
+        tile(tools, 2, 0, "因子池与组合", self.open_factor_pool).grid_configure(columnspan=2)
 
         utilities = styled("background", tk.Frame(content))
         utilities.pack(fill="x", pady=(7, 0))

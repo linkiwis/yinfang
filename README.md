@@ -2,6 +2,15 @@
 
 一个纯本地的美股因子研究 / 组合回测工具。**软件本身不含任何联网取数功能，也不附带任何行情或新闻数据**——数据由使用者自行准备并导入。
 
+<p align="center">
+  <img src="docs/screenshots/home.png" width="300" alt="因坊首页">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/factor-pool.png" width="620" alt="因子库：候选因子与 IC 体检">
+  <br>
+  <sub>左：首页（v3.1.1）；右：因子库 → 候选库，53 个建档因子带 IC 与冗余标记</sub>
+</p>
+
+
 - 版本：3.1.1（源代码基线 8.33.11，与完整版同源，取数层已剥离）；3.1.1 新增「检查更新」入口、升级不丢数据的版本化资源机制、配置结构版本与迁移钩子
 - 运行环境：Windows 10/11，Python 3.10+（推荐 3.12/3.14）
 - 依赖：pandas / numpy / matplotlib / lxml

@@ -279,7 +279,7 @@ def _factor_entry(wid: str, fid: str, row: dict, cat: dict, runnable: set[str]) 
             "目录条目": "data/factor_catalog/factors.json",
             "定义文档": source_doc,
             "执行公式": "factor_registry / factor_runtime（仅可执行因子）",
-            "备注": str(notes_path(wid)),
+            "备注": f"data/factor_playbook/{wid}_candidate_notes.json",
         },
     }
 
@@ -335,7 +335,7 @@ def _build(wid: str, table: dict) -> dict:
             "factor_table": f"data/factor_taxonomy/{wid}.json",
             "catalog": "data/factor_catalog/factors.json",
             "taxonomy": "data/factor_taxonomy.json",
-            "notes": str(notes_path(wid)),
+            "notes": f"data/factor_playbook/{wid}_candidate_notes.json",
             "说明": "自动生成部分只使用本地目录/评级/研究值元数据；备注独立保存。",
         },
         "summary": {
