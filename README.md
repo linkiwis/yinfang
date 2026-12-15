@@ -9,6 +9,10 @@
   </a>
 </p>
 
+<p align="center">
+  <sub>下载地址：<a href="https://github.com/linkiwis/yinfang/releases/latest">github.com/linkiwis/yinfang/releases/latest</a></sub>
+</p>
+
 
 一个纯本地的美股因子研究 / 组合回测工具。**软件本身不含任何联网取数功能，也不附带任何行情或新闻数据**——数据由使用者自行准备并导入。
 
