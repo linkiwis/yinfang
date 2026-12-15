@@ -1,0 +1,14 @@
+"""Exact source versions covered by the v8.11.2 sizing equivalence audit."""
+
+EQUIVALENT_8111 = {
+    'backtest.py': ('fc894880b57405c17786b619f3622e43e9fdbd4d5bc46c70a40ebb6616434234', '77801cec65c3c39d0ff9c10d479f2186019175014dce71bd59cbc3d8b1b8b346'),
+    'daily_best.py': ('69155f8eb55ed92061aa914e2984ae867aa606874041267a1088578d9a17f06b', 'c3098062a9b69c68cfb11bf5ccf8beadfdf0362dd87da06548e3b7e59a494dc0'),
+    'models.py': ('a2f01ee16c6fd4da8cd11b9091e8784b780e9fc492511de19834d178124df2eb', 'd8dfb899a83d2ad626eb70083cfa83d52ddf47e0e16a912ff6e594503709eb80'),
+    'sizing_shadow.py': ('000d6bfed83599ee6a1cb7e98b192229c97e1a174e17c27053c6b3930e786e9b', '28da9ddb61037972c5f22c96d223d6fbab08129aa9f73dedc5f9e5c7d4b77157'),
+}
+
+VERIFIED_BATCH = {
+    'batch_compute.py': '2ba6dbc49992dd823548617a1675e1497c3f12f0c2f50588e3e6570807cd46a6',
+    'safeio.py': '300356c95c0e484996397f185a821ebd76202700cd67da062af47d04e6fd333d',
+    'sizing_cache.py': 'b837953e73903ef1f1adfe4137b37e05da0b9d1d2004cad52ee9468978ce9b87',
+}

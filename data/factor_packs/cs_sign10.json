@@ -1,0 +1,22 @@
+{
+  "id": "cs_sign10",
+  "name": "截面10因子（出场示例·方向等权）",
+  "factors": [
+    "OLD8",
+    "finta_ppo",
+    "ch_brk_78",
+    "academic_hml",
+    "dist_upfr_60",
+    "vol_rvup_20",
+    "dist_amax_90",
+    "academic_bab",
+    "cdl_tristar",
+    "qlib158_klen"
+  ],
+  "weight_mode": "sign_equal",
+  "top_frac": 0.25,
+  "rebalance_days": 20,
+  "fee_oneway": 0.001,
+  "priority": 0,
+  "note": "软件版出场组合，便于直接跑通流程；可在因子池里另建自己的组合"
+}

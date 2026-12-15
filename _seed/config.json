@@ -1,0 +1,233 @@
+{
+ "watchlist": [
+  {
+   "symbol": "AAPL",
+   "aliases": [
+    "Apple"
+   ]
+  },
+  {
+   "symbol": "MSFT",
+   "aliases": [
+    "Microsoft"
+   ]
+  },
+  {
+   "symbol": "NVDA",
+   "aliases": [
+    "NVIDIA"
+   ]
+  },
+  {
+   "symbol": "QQQ",
+   "aliases": [
+    "纳指100ETF"
+   ]
+  }
+ ],
+ "benchmark": "SPY",
+ "lookback_days": 260,
+ "active_model": "cs_rank",
+ "enabled_models": [
+  "cs_rank"
+ ],
+ "news": {
+  "per_symbol": 12,
+  "global_keywords": [
+   "美股"
+  ],
+  "global_articles": 20,
+  "lookback_hours": 72,
+  "fetch_fulltext": false,
+  "cache_ttl_hours": 6,
+  "news_min_count": 3,
+  "retry_cooldown_hours": 3
+ },
+ "model": {
+  "technical_weight": 0.7,
+  "sentiment_weight": 0.3,
+  "rsi_period": 14,
+  "macd_fast": 12,
+  "macd_slow": 26,
+  "macd_signal": 9,
+  "boll_period": 20,
+  "atr_period": 14,
+  "target_atr_multiple": 2.0,
+  "stop_atr_multiple": 1.5
+ },
+ "risk_free_rate_annual": 0.043,
+ "trading_days_per_year": 252,
+ "schedule": {
+  "times": [
+   "06:10",
+   "22:10"
+  ],
+  "weekdays_only": true
+ },
+ "network": {
+  "timeout_sec": 12,
+  "retries": 0,
+  "polite_sleep_sec": 0.0,
+  "proxies": [],
+  "proxy_rotate": false,
+  "verify_ssl": true
+ },
+ "backtest": {
+  "enabled": true,
+  "years": 3,
+  "main_horizon": 20,
+  "horizons": [
+   20,
+   60
+  ],
+  "step": 5,
+  "min_train": 252,
+  "max_train": 756,
+  "rolling_window": 40,
+  "_hint": "walk-forward 样本外回测：years=回看年数，main_horizon=主预测周期(交易日)，step=每隔几个交易日设一个检验点"
+ },
+ "performance": {
+  "parallel_workers": 8,
+  "all_profiles_workers": 12,
+  "_hint": "普通模式的日度 best 等阶段默认 8 个本地进程；全组合共用最多 12 个进程，采集由主进程执行；各项设 1 可降低并行度"
+ },
+ "credit": {
+  "score_interval_days": 1
+ },
+ "data_quality": {},
+ "trading_cost": {
+  "currency": "bp",
+  "side": "one_way",
+  "tiers": {
+   "stock": {
+    "commission": 0,
+    "spread": 1,
+    "slippage": 2,
+    "impact": 1
+   },
+   "broad_etf": {
+    "commission": 0,
+    "spread": 1,
+    "slippage": 1,
+    "impact": 1
+   },
+   "lever_etf": {
+    "commission": 0,
+    "spread": 3,
+    "slippage": 5,
+    "impact": 2
+   },
+   "commodity_etf": {
+    "commission": 0,
+    "spread": 3,
+    "slippage": 4,
+    "impact": 2
+   },
+   "crypto": {
+    "commission": 0,
+    "spread": 15,
+    "slippage": 15,
+    "impact": 10
+   }
+  },
+  "symbol_tier": {
+   "AAPL": "stock",
+   "MSFT": "stock",
+   "NVDA": "stock",
+   "QQQ": "broad_etf",
+   "SPY": "broad_etf"
+  }
+ },
+ "retention_days": 30,
+ "report_language": "zh-CN",
+ "profiles": {
+  "默认": [
+   "cs_rank"
+  ]
+ },
+ "active_profile": "默认",
+ "launch_sets": {
+  "daily": {
+   "默认": {
+    "sizing": [
+     "kelly_frac",
+     "target_vol"
+    ],
+    "prediction": [
+     "cs_rank"
+    ],
+    "factor_combination": "cs_sign10"
+   },
+   "factor_combination": {
+    "默认": ""
+   }
+  },
+  "archived": {
+   "sizing": []
+  },
+  "reference_symbols": [
+   "AAPL",
+   "MSFT",
+   "NVDA",
+   "AMZN",
+   "GOOGL",
+   "META",
+   "TSLA",
+   "QQQ",
+   "KO",
+   "WMT",
+   "JPM",
+   "XOM"
+  ],
+  "symbols": {
+   "默认": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "TSLA",
+    "QQQ",
+    "KO",
+    "WMT",
+    "JPM",
+    "XOM"
+   ]
+  },
+  "retired_profiles": [],
+  "factor_combination": {
+   "默认": "cs_sign10"
+  }
+ },
+ "factor_pool": {
+  "packs": {
+   "cs_sign10": {
+    "name": "截面10因子（出场示例·方向等权）",
+    "factors": [
+     "OLD8",
+     "finta_ppo",
+     "ch_brk_78",
+     "academic_hml",
+     "dist_upfr_60",
+     "vol_rvup_20",
+     "dist_amax_90",
+     "academic_bab",
+     "cdl_tristar",
+     "qlib158_klen"
+    ],
+    "transform": "原样",
+    "status": "示例",
+    "desc": "软件版出场组合，便于直接跑通流程；可在因子池里另建自己的组合"
+   }
+  }
+ },
+ "prediction_layer": {
+  "mode": "none",
+  "pack": "",
+  "prob_used": false,
+  "note": "预测模型层与仓控模型层已停用；组合直出表现"
+ },
+ "pipeline_mode": "combo_only",
+ "_comment": "内置标的仅用于演示与研究流程跑通，不构成任何标的推荐或投资建议。"
+}

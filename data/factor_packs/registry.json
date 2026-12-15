@@ -1,0 +1,28 @@
+{
+ "packs": {
+  "cs_sign10": {
+   "created": "",
+   "factors": [
+    "OLD8",
+    "finta_ppo",
+    "ch_brk_78",
+    "academic_hml",
+    "dist_upfr_60",
+    "vol_rvup_20",
+    "dist_amax_90",
+    "academic_bab",
+    "cdl_tristar",
+    "qlib158_klen"
+   ],
+   "factors_hash": "d0a506e4b8ee",
+   "name": "截面10因子（出场示例·方向等权）",
+   "note": "软件版出场组合，便于跑通流程；仅用于方法演示，不构成投资建议。",
+   "parent": "",
+   "source": "migrated_from_config",
+   "status": "示例",
+   "transform": "原样"
+  }
+ },
+ "updated_at": "2026-12-15 00:14:56",
+ "version": 1
+}
