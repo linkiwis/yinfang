@@ -60,31 +60,12 @@
 
 ---
 
+---
+
 # 版本变更记录（CHANGELOG）
 
-当前版本：**8.33.11**
+本文件上半部分记录版本级的功能变更；具体到每次配置改动的明细由程序在本地
+`data/changes/changes.csv` 生成，属于个人使用记录，不随仓库分发。
 
 <!-- AUTO-CHANGES:START -->
-
-> 本区由软件自动维护（最近刷新：2026-12-15 00:31:30，共 15 条记录）。源码文件每次改动会被 SHA256 自动检测并登记；
-> 待补充摘要可用 `python main.py note "改动说明"` 补写。
-
-| 时间 | 版本 | 类型 | 涉及文件 | 摘要 | 记录方 |
-|---|---|---|---|---|---|
-| 2026-12-15 00:31:30 | 8.33.11 | 模型切换 | config.json | 已删除自定义因子 USER_9878BE26 | user |
-| 2026-12-15 00:31:25 | 8.33.11 | 模型切换 | config.json | 已加入自定义因子「测试·20日乖离」 | user |
-| 2026-12-15 00:30:54 | 8.33.11 | 模型切换 | config.json | 已删除自定义因子 USER_403EBD7B | user |
-| 2026-12-15 00:30:50 | 8.33.11 | 模型切换 | config.json | 已加入自定义因子「测试·20日乖离」 | user |
-| 2026-12-15 00:30:15 | 8.33.11 | 模型切换 | config.json | 已删除自定义因子 USER_B34A207D | user |
-| 2026-12-15 00:30:11 | 8.33.11 | 模型切换 | config.json | 已加入自定义因子「测试·20日乖离」 | user |
-| 2026-12-15 00:14:56 | 8.33.11 | 模型切换 | config.json | 已加入自定义因子「测试·20日乖离」 | user |
-| 2026-12-15 00:14:56 | 8.33.11 | 模型切换 | config.json | 已保存研究因子组合「自测·自定义因子组合」 | user |
-| 2026-12-15 00:14:56 | 8.33.11 | 模型切换 | config.json | 已删除因子组合 user_test_pack | user |
-| 2026-12-15 00:14:56 | 8.33.11 | 模型切换 | config.json | 已删除自定义因子 USER_1526C7CE | user |
-| 2026-12-15 00:14:55 | 8.33.11 | 模型切换 | config.json | 已删除自定义因子 USER_54AEA20E | user |
-| 2026-12-15 00:14:34 | 8.33.11 | 模型切换 | config.json | 已删除自定义因子 USER_5D53DE5C | user |
-| 2026-12-15 00:14:34 | 8.33.11 | 模型切换 | config.json | 已加入自定义因子「测试·20日乖离」 | user |
-| 2026-12-15 00:14:14 | 8.33.11 | 模型切换 | config.json | 已加入自定义因子「测试·20日乖离」 | user |
-| 2026-12-14 21:15:35 | 8.33.11 | 自动检测 | README.md;VERSION;config.example.json;config.json;factor-... | 自动检测到源码改动（新增 README.md, VERSION, config.example.json, config.json, factor-zoo/README.md, factor-zoo/factors/__init__.py, factor-zoo/factors/_backend.py, factor-zoo/factors/base.py, factor-zoo/factors/bench_runner.py, factor-zoo/factors/bench_runner_strict.py, factor-zoo/factors/cli_handlers.py, fact | auto |
-
 <!-- AUTO-CHANGES:END -->

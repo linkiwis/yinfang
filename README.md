@@ -25,7 +25,7 @@
 </p>
 
 
-- 版本：3.1.1（源代码基线 8.33.11，与完整版同源，取数层已剥离）；3.1.1 新增「检查更新」入口、升级不丢数据的版本化资源机制、配置结构版本与迁移钩子
+- 版本：3.1.1；本版新增「检查更新」入口、升级不丢数据的版本化资源机制、配置结构版本与迁移钩子
 - 运行环境：Windows 10/11，Python 3.10+（推荐 3.12/3.14）
 - 依赖：pandas / numpy / matplotlib / lxml
 
@@ -50,7 +50,7 @@
 3. **没有个人研究配置。** `config.json` 是出厂默认（4 只演示标的：AAPL / MSFT / NVDA / QQQ），不含任何私域组合与自选池。
 4. **没有代理池、没有数据外发通道。** 取数网络配置段已清空。唯一会联网的功能是你主动使用的「Agent 聊天」：它只把对话内容发给你自己配置的大模型服务商，不向作者或任何中间服务器回传数据；软件不预置任何密钥。
 
-> 如需联网更新数据，请使用完整版，或自行在合规数据源（券商、交易所授权数据商、SAR 官方站点等）下载后再导入。
+> 如需联网更新数据，请在合规数据源（券商、交易所授权数据商、SAR 官方站点等）下载后再导入。
 
 ## 三、快速开始
 
@@ -133,10 +133,10 @@ date,open,close,high,low,volume,amount,amplitude,pct_chg,change,turnover
 ├─ config.example.json      出厂配置参考
 ├─ requirements.txt
 ├─ us_stock_predictor\      核心包（125 个模块）
-│   ├─ data_feed.py         行情层（离线版：只读本地 CSV）
-│   ├─ news_feed.py         新闻层（离线版：恒返回空）
-│   ├─ http_client.py       HTTP 层（离线版：一律拒绝）
-│   ├─ fund_holdings.py     13F 持仓（离线版：只读本地缓存）
+│   ├─ data_feed.py         行情层（只读本地 CSV）
+│   ├─ news_feed.py         新闻层（恒返回空）
+│   ├─ http_client.py       HTTP 层（一律拒绝）
+│   ├─ fund_holdings.py     13F 持仓（只读本地缓存）
 │   └─ ...
 ├─ factor-zoo\              因子定义
 ├─ models_plugins\          插件
@@ -190,7 +190,7 @@ date,open,close,high,low,volume,amount,amplitude,pct_chg,change,turnover
 
 ## 七、已知限制
 
-1. **新闻与情绪因子恒为中性**：离线版没有新闻源，情绪权重在计算中等效为 0。需要情绪因子请自行扩展 `news_feed.py` 的本地读取，或使用完整版。
+1. **新闻与情绪因子恒为中性**：本版没有新闻源，情绪权重在计算中等效为 0。需要情绪因子可自行扩展 `news_feed.py` 的本地读取。
 2. **实时行情不可用**：`get_realtime_quotes()` 恒返回空列表。
 3. **基金持仓需自备缓存**：把 13F 快照 JSON 放入 `data/fund_holdings/` 才能使用对比功能。
 4. **更新检查只提示、不自动安装**：设计如此。单文件 exe 运行时自身被系统锁定，无法自覆盖；自动替换需要外挂更新器，反而引入半截文件与杀软误报风险。
