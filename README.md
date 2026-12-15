@@ -1,5 +1,15 @@
 # 因坊 · 软件版（离线因子研究与组合回测）
 
+<p align="center">
+  <a href="https://github.com/linkiwis/yinfang/releases/latest">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD-v3.1.1%20Windows%20%E5%85%8D%E5%AE%89%E8%A3%85-2f855a?style=for-the-badge" alt="下载 v3.1.1">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-AGPL--3.0-2b6cb0?style=for-the-badge" alt="License: AGPL-3.0">
+  </a>
+</p>
+
+
 一个纯本地的美股因子研究 / 组合回测工具。**软件本身不含任何联网取数功能，也不附带任何行情或新闻数据**——数据由使用者自行准备并导入。
 
 <p align="center">
@@ -40,7 +50,16 @@
 
 ## 三、快速开始
 
-### 1. 装依赖
+### 0. 用打包好的 exe（不想装 Python 就走这条）
+
+去 [Releases](https://github.com/linkiwis/yinfang/releases/latest) 下 `yinfang-v3.1.1-win64.exe`，双击即用。单文件、免安装、不需要 Python。
+
+- 首次启动会花 5–15 秒在同目录释放 `data/`、`config.json`、`models_plugins/`，之后启动很快
+- 建议单独建一个文件夹放它，别放桌面或 C 盘根目录
+- **可能被杀软误报**：PyInstaller 打包的单文件 exe 常被 Windows Defender / 360 判为可疑。若被拦，选「更多信息 → 仍要运行」，或把该文件夹加进信任区。源码全在仓库里，可自行编译核对
+- 升级：用新 exe 直接覆盖旧 exe，数据全保留（详见下文「4. 升级到新版本」）
+
+### 1. 依赖（源码运行才需要）
 
 ```bat
 pip install -r requirements.txt
