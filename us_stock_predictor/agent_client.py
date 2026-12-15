@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """大模型对话客户端（仅标准库）：OpenAI 兼容协议 + Anthropic 原生协议。
 
 所有网络调用都在调用方线程里执行，界面侧需自行放到后台线程。
@@ -28,7 +28,7 @@ SYSTEM_RULES = (
 
 def _read_config(root) -> dict:
     try:
-        return json.loads((pathlib.Path(root) / "config.json").read_text(encoding="utf-8"))
+        return json.loads((pathlib.Path(root) / "config.json").read_text(encoding="utf-8-sig"))
     except Exception:
         return {}
 
@@ -57,7 +57,7 @@ def build_system_prompt(root, persona_prompt: str | None = None) -> str:
         lines.append(f"- 回看窗口：{cfg['lookback_days']} 个交易日")
     try:
         tax = json.loads((pathlib.Path(root) / "data" / "factor_taxonomy.json")
-                         .read_text(encoding="utf-8"))
+                         .read_text(encoding="utf-8-sig"))
         items = tax if isinstance(tax, list) else tax.get("factors", tax.get("items", []))
         if isinstance(items, list) and items:
             lines.append(f"- 因子库规模：{len(items)} 个因子")

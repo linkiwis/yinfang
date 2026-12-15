@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Yinfang Authors
 #
 # 本文件属于「因坊」，以 GNU AGPL v3.0 或更新版本发布，全文见项目根目录 LICENSE。
@@ -312,7 +312,7 @@ class Launcher:
         self.b3 = tile(tools, 0, 1, "自动定时", self.toggle_schedule)
         self.sector_button = tile(tools, 1, 0, "板块轮动", lambda: self.run_cmd(
             ["sector-rotation"], "sector_rotation", btn=self.sector_button, busy_text="生成中…"))
-        self.sector_button.grid_configure(columnspan=2)
+        self.b_update = tile(tools, 1, 1, "检查更新", self.open_update)
         tile(tools, 2, 0, "因子池 / 组合工作台", self.open_factor_pool).grid_configure(columnspan=2)
 
         utilities = styled("background", tk.Frame(content))
@@ -329,7 +329,13 @@ class Launcher:
         self.log = styled("log", tk.Text(content, height=10, font=("Consolas", 9), relief="flat"))
         self.rearm = styled("muted", tk.Label(content, text="仅供学习研究，观点不构成投资建议。", font=fs))
         self._apply_appearance()
-        self.rearm.pack(pady=6)
+        self.rearm.pack(pady=(6, 0))
+        # AGPL-3.0 第 0 条 Appropriate Legal Notices：交互界面须显示版权与许可信息
+        self.legal = styled("muted", tk.Label(
+            content, text="© 2026 Yinfang Authors · 以 AGPL-3.0 发布 · 查看许可",
+            font=fs, cursor="hand2"))
+        self.legal.pack(pady=(0, 6))
+        self.legal.bind("<Button-1>", lambda _e: self.open_license())
         # 隐蔽重新激活：1.6 秒内连点此行 5 下 → 重新弹出访问口令门
         self._rearm_clicks = []
         self.rearm.bind("<Button-1>", self._rearm_click)
@@ -584,6 +590,40 @@ class Launcher:
                 return
             self.persona_win = PersonaWindow(self)
         self._guard(open_window)
+
+    def open_update(self):
+        def open_window():
+            from us_stock_predictor.update_ui import UpdateWindow
+            w = getattr(self, "update_win", None)
+            if w and w.win.winfo_exists():
+                w.win.lift()
+                return
+            self.update_win = UpdateWindow(self)
+        self._guard(open_window)
+
+    def open_license(self):
+        def show():
+            import webbrowser
+            from tkinter import messagebox
+            url = "https://github.com/linkiwis/yinfang/blob/main/LICENSE"
+            ok = messagebox.askyesno(
+                "许可与版权",
+                "因坊（Yinfang） v" + (VERSION or "") + "\n"
+                "© 2026 Yinfang Authors\n\n"
+                "以 GNU AGPL-3.0 发布：可自由使用、修改、分发（含收费分发）；\n"
+                "但修改后若通过网络向他人提供服务，须公开修改后的完整源码。\n\n"
+                "本程序不附带任何行情数据，不提供数据下载能力；\n"
+                "导入数据的来源合法性由使用者自行负责。\n"
+                "回测与统计基于历史数据，不构成投资建议。\n\n"
+                "是否打开浏览器查看许可全文？",
+                parent=self.win,
+            )
+            if ok:
+                try:
+                    webbrowser.open(url)
+                except Exception:
+                    pass
+        self._guard(show)
 
     def open_factor_pool(self):
         def open_window():

@@ -17,7 +17,7 @@ from pathlib import Path
 
 from .config import DATA_DIR, ROOT_DIR
 
-VERSION = "3.1.0"
+VERSION = "3.1.1"
 CHANGELOG_MD = ROOT_DIR / "CHANGELOG.md"
 VERSION_FILE = ROOT_DIR / "VERSION"
 CHANGES_DIR = DATA_DIR / "changes"

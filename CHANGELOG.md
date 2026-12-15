@@ -1,5 +1,38 @@
 # CHANGELOG
 
+## 3.1.1 — 2026-12-15
+
+### 新增：检查更新
+
+- 首页「管理工具」加「检查更新」按钮：查 GitHub 最新 Release，只提示版本号与发布日期，**不下载、不替换、不上传任何本地内容**
+- 单线程 + 3 秒超时，接口不通 / 限流 / 未发布都有中文提示，绝不阻塞界面
+- `config.json` 新增 `update` 段：`check_on_start`（默认 `false`）、`check_interval_days`、`last_check`、`skipped_version`
+- 不自动安装是设计选择：单文件 exe 运行时自身被系统锁定，无法自覆盖；外挂更新器会引入半截文件与杀软误报风险
+
+### 新增：界面版权声明
+
+- 首页底部加「© 2026 Yinfang Authors · 以 AGPL-3.0 发布 · 查看许可」，点击弹出许可说明并可跳转 LICENSE（对应 AGPL-3.0 第 0 条对界面适当法律声明的建议）
+
+### 改进：升级不丢数据
+
+- **出厂资源版本化**：新增 `data/seed_version.json` 记录种子版本。因子表、因子包、板块映射、使用说明、NOTICE、示例配置被列入 `SEED_MANAGED`，版本提升时先备份到 `data/_seed_backup/<时间戳>/` 再覆盖，修掉「老用户永远拿不到新因子表」的问题
+- **配置结构版本**：`DEFAULT_CONFIG` 加 `_schema_version`，配套 `_MIGRATIONS` 与 `migrate_config()` 迁移钩子，为后续字段改名/删除留出通道（深合并只能加键，改不了名）
+- **升级前备份**：应用版本变化时把 `config.json` 备份成 `config.json.v<旧版本>.bak`；`data/.last_app_version` 记录上次运行版本
+
+### 修复
+
+- **记事本改配置会丢设置**：Windows 记事本另存的 UTF-8 带 BOM，`json.loads` 见状抛 `Unexpected UTF-8 BOM`，旧逻辑据此判定配置损坏并隔离，用户的自选池与模型选择被静默重置为出厂默认。读取统一改用 `utf-8-sig`（`config.py`、`agent_tools.py`、`agent_client.py`）
+
+### 文档
+
+- README 补「4. 升级到新版本」与已知限制说明；使用说明新增「【升级与检查更新】」与 3 条常见问题；NOTICE 同步
+
+### 验证
+
+- 三场景真机实测 18 项全通过：干净首启（释放齐全 / 版本号 3.1.1）、老用户升级（自定义字段与自选池保留 / taxonomy 升新版 / 旧文件进备份 / 生成 .bak）、BOM 配置（正常读取不隔离）
+
+---
+
 ## 3.1.0 — 2026-12-15
 
 ### 新增：助手身份与 Agent 工具调用

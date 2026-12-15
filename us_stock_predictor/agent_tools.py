@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Agent 可调用的本地工具。
 
 设计原则：
@@ -24,7 +24,7 @@ WRITE_KEYS = {"lookback_days", "risk_free_rate_annual", "active_model",
 
 def _cfg(root) -> dict:
     try:
-        return json.loads((pathlib.Path(root) / "config.json").read_text(encoding="utf-8"))
+        return json.loads((pathlib.Path(root) / "config.json").read_text(encoding="utf-8-sig"))
     except Exception:
         return {}
 
@@ -108,7 +108,7 @@ def t_config_summary(root, args):
 def _load_factors(root) -> list[dict]:
     p = pathlib.Path(root) / "data" / "factor_taxonomy.json"
     try:
-        d = json.loads(p.read_text(encoding="utf-8"))
+        d = json.loads(p.read_text(encoding="utf-8-sig"))
     except Exception:
         return []
     fs = d.get("factors") if isinstance(d, dict) else d

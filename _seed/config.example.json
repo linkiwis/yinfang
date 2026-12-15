@@ -229,5 +229,12 @@
   "note": "预测模型层与仓控模型层已停用；组合直出表现"
  },
  "pipeline_mode": "combo_only",
- "_comment": "内置标的仅用于演示与研究流程跑通，不构成任何标的推荐或投资建议。"
+ "_comment": "内置标的仅用于演示与研究流程跑通，不构成任何标的推荐或投资建议。",
+ "_schema_version": 1,
+ "update": {
+  "check_on_start": false,
+  "check_interval_days": 7,
+  "last_check": "",
+  "skipped_version": ""
+ }
 }

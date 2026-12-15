@@ -1,4 +1,4 @@
-"""全局路径与配置加载。"""
+﻿"""全局路径与配置加载。"""
 from __future__ import annotations
 
 import json
@@ -21,6 +21,14 @@ MANIFEST_MD = ROOT_DIR / "MANIFEST.md"
 
 for _d in (DATA_DIR, RAW_DIR, STORE_DIR, CACHE_DIR, REPORTS_DIR, LOGS_DIR, PLUGINS_DIR):
     _d.mkdir(parents=True, exist_ok=True)
+
+#: 配置结构版本。字段改名 / 删除 / 语义变化时递增，
+#: 并在 _MIGRATIONS 里补一条对应迁移函数，老用户升级后自动转换。
+SCHEMA_VERSION = 1
+
+#: {目标版本: 迁移函数}。迁移函数收到旧配置 dict，返回新 dict；
+#: 抛异常则跳过该步（保留原值，不阻断启动）。
+_MIGRATIONS = {}
 
 DEFAULT_CONFIG = {
     "watchlist": [{"symbol": "AAPL", "aliases": ["苹果"]}],
@@ -79,6 +87,16 @@ DEFAULT_CONFIG = {
     },
     "retention_days": 30,
     "report_language": "zh-CN",
+    # 配置结构版本（见文件头 SCHEMA_VERSION）。老配置缺此键时按 0 处理并自动迁移。
+    "_schema_version": SCHEMA_VERSION,
+    # 版本更新检查：软件本体离线运行，只有你主动点「检查更新」，
+    # 或把 check_on_start 设为 True 时才会访问 GitHub。失败静默降级，不影响使用。
+    "update": {
+        "check_on_start": False,
+        "check_interval_days": 7,
+        "last_check": "",
+        "skipped_version": "",
+    },
 }
 
 
@@ -101,12 +119,12 @@ def _read_user_config() -> dict | None:
             try:
                 import shutil
                 shutil.copy2(bak, CONFIG_PATH)
-                return _json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+                return _json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
             except Exception:
                 return None
         return None
     try:
-        return _json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        return _json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
     except Exception:
         from .safeio import quarantine, bak_path
         quarantine(CONFIG_PATH)
@@ -114,12 +132,41 @@ def _read_user_config() -> dict | None:
         if b.exists():
             try:
                 import shutil
-                data = _json.loads(b.read_text(encoding="utf-8"))
+                data = _json.loads(b.read_text(encoding="utf-8-sig"))
                 shutil.copy2(b, CONFIG_PATH)  # 用备份还原主文件
                 return data
             except Exception:
                 pass
         return None
+
+
+def migrate_config(user_cfg: dict) -> tuple[dict, bool]:
+    """把用户配置迁移到当前 schema 版本。
+
+    返回 (迁移后的配置, 是否有改动)。迁移只发生在本进程内存里；
+    需要落盘时由调用方（bootstrap）决定，避免每次读配置都写文件。
+    """
+    try:
+        ver = int(user_cfg.get("_schema_version") or 0)
+    except Exception:
+        ver = 0
+    changed = False
+    while ver < SCHEMA_VERSION:
+        nxt = ver + 1
+        fn = _MIGRATIONS.get(nxt)
+        if fn is not None:
+            try:
+                out = fn(dict(user_cfg))
+                if isinstance(out, dict):
+                    user_cfg = out
+            except Exception:
+                pass  # 单步迁移失败不影响启动
+        ver = nxt
+        changed = True
+    if user_cfg.get("_schema_version") != SCHEMA_VERSION:
+        user_cfg["_schema_version"] = SCHEMA_VERSION
+        changed = True
+    return user_cfg, changed
 
 
 def load_config() -> dict:
@@ -128,5 +175,6 @@ def load_config() -> dict:
     user_cfg = _read_user_config()
     if user_cfg is not None:
         user_cfg.pop("_comment", None)
+        user_cfg, _ = migrate_config(user_cfg)
         cfg = _deep_merge(cfg, user_cfg)
     return cfg
